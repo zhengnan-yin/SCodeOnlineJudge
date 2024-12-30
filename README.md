@@ -17,3 +17,6 @@
 + 判题服务
   + space-oj-judge-service
   + 8041
++ 日志服务
+  + space-oj-log-service
+  + 8051

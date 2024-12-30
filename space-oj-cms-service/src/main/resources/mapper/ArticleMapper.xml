@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.space.ojcms.cms.mapper.ArticleMapper">
+
+    <resultMap id="BaseResultMap" type="com.space.ojcms.model.entity.Article">
+            <id property="articleId" column="article_id" jdbcType="BIGINT"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="content" column="content" jdbcType="VARCHAR"/>
+            <result property="picture" column="picture" jdbcType="VARCHAR"/>
+            <result property="viewsNum" column="views_num" jdbcType="BIGINT"/>
+            <result property="thumbNum" column="thumb_num" jdbcType="BIGINT"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="isPublish" column="is_publish" jdbcType="TINYINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="delFlag" column="del_flag" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        article_id
+        ,title,content,picture
+        ,views_num,thumb_num,status, is_publish
+        ,create_time,create_by,update_time
+        ,update_by,remark,del_flag
+    </sql>
+
+    <resultMap id="BaseResultMapDetail" type="com.space.ojcms.model.vo.article.ArticleDetailVo" extends="BaseResultMap">
+        <association property="user" javaType="com.space.ojcms.model.entity.SysUser">
+            <id property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="username" column="username" jdbcType="VARCHAR"/>
+            <result property="nickname" column="nickname" jdbcType="VARCHAR"/>
+            <result property="password" column="password" jdbcType="VARCHAR"/>
+            <result property="email" column="email" jdbcType="VARCHAR"/>
+            <result property="mobile" column="mobile" jdbcType="VARCHAR"/>
+            <result property="sex" column="sex" jdbcType="CHAR"/>
+            <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
+        </association>
+        <collection property="tags" ofType="com.space.ojcms.model.entity.Tag">
+            <id property="tagId" column="tag_id" jdbcType="BIGINT"/>
+            <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
+            <result property="ancestors" column="ancestors" jdbcType="VARCHAR"/>
+            <result property="tagName" column="tag_name" jdbcType="VARCHAR"/>
+        </collection>
+    </resultMap>
+
+    <sql id="Base_Column_List_Article">
+        a.article_id,a.title,a.content,a.picture,
+        a.views_num,a.thumb_num,a.status,a.is_publish,
+        a.create_time,a.create_by,a.update_time,
+        a.update_by,a.remark,a.del_flag
+    </sql>
+
+    <sql id="Base_Column_List_User">
+        user_id
+        ,username,nickname,
+        email,mobile,
+        sex,avatar
+    </sql>
+
+    <sql id="Base_Column_List_Tag">
+        t.tag_id,parent_id,ancestors,
+        tag_name
+    </sql>
+
+    <select id="selectDetail" resultMap="BaseResultMapDetail">
+        SELECT <include refid="Base_Column_List_Article"></include>,
+        <include refid="Base_Column_List_User"></include>,
+        <include refid="Base_Column_List_Tag"></include>
+        FROM article a
+        JOIN sys_user u ON a.create_by = u.username
+        LEFT JOIN article_tag `at` ON a.article_id = `at`.article_id
+        LEFT JOIN tag t ON t.tag_id = `at`.tag_id
+        WHERE a.article_id = #{id}
+    </select>
+
+    <resultMap id="BaseResultMapList" type="com.space.ojcms.model.vo.article.ArticleDetailVo" extends="BaseResultMap">
+        <collection property="tags" ofType="com.space.ojcms.model.entity.Tag" select="articleTags" column="article_id">
+            <id property="tagId" column="tag_id" jdbcType="BIGINT"/>
+            <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
+            <result property="ancestors" column="ancestors" jdbcType="VARCHAR"/>
+            <result property="tagName" column="tag_name" jdbcType="VARCHAR"/>
+        </collection>
+    </resultMap>
+
+
+    <select id="selectArticleList" resultMap="BaseResultMapList">
+        SELECT DISTINCT <include refid="Base_Column_List_Article"></include>
+        FROM article a
+        LEFT JOIN article_tag `at` ON a.article_id = `at`.article_id
+        LEFT JOIN sys_user u ON a.create_by = u.username
+        <where>
+            a.del_flag = 1
+            <if test="dto.keyWord != null and dto.keyWord != ''">
+                AND a.title LIKE concat('%',#{dto.keyWord},'%')
+            </if>
+            <if test="dto.username != null and dto.username != ''">
+                AND a.create_by = #{dto.username}
+            </if>
+            <if test="dto.startTime != null and dto.endTime != null and dto.startTime != '' and dto.endTime != ''">
+                AND a.create_time BETWEEN #{dto.startTime} AND #{dto.endTime}
+            </if>
+            <if test="dto.tagIds != null and dto.tagIds.size > 0">
+                AND `at`.tag_id IN
+                <foreach collection="dto.tagIds" item="tagId" open="(" close=")" separator=",">
+                    #{tagId}
+                </foreach>
+            </if>
+            <if test="dto.code != null">
+                <if test="dto.code == -1">
+                    AND u.user_type = '01'
+                </if>
+                <if test="dto.code == 0">
+                    AND a.status = 0 AND a.is_publish = 1 AND u.user_type = '01'
+                </if>
+                <if test="dto.code == 1">
+                    AND a.status = 2 AND u.user_type = '01'
+                </if>
+                <if test="dto.code == 2">
+                    AND a.status = 1 AND a.is_publish = 1 AND u.user_type = '01'
+                </if>
+                <if test="dto.code == 3">
+                    AND a.is_publish = 0 AND u.user_type = '01'
+                </if>
+                <if test="dto.code == 4">
+                    AND a.is_publish = 2 AND u.user_type = '01'
+                </if>
+                <if test="dto.code == 5">
+                    AND a.create_by = #{dto.createBy}
+                </if>
+            </if>
+        </where>
+        ORDER BY a.create_time DESC
+    </select>
+
+    <resultMap id="TagMap" type="com.space.ojcms.model.entity.Tag">
+        <id property="tagId" column="tag_id" jdbcType="BIGINT"/>
+        <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
+        <result property="ancestors" column="ancestors" jdbcType="VARCHAR"/>
+        <result property="tagName" column="tag_name" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="articleTags" resultMap="TagMap">
+        SELECT <include refid="Base_Column_List_Tag"></include>
+        FROM tag t
+        JOIN article_tag `at` ON `at`.tag_id = t.tag_id
+        WHERE `at`.article_id = #{article_id}
+    </select>
+
+    <select id="selectAdminArticle" resultMap="BaseResultMapList">
+        SELECT DISTINCT <include refid="Base_Column_List_Article"></include>
+        FROM article a
+        LEFT JOIN article_tag `at` ON a.article_id = `at`.article_id
+        LEFT JOIN sys_user u ON a.create_by = u.username
+        WHERE a.del_flag = 1 AND u.user_type = '00'
+        ORDER BY a.create_time DESC
+    </select>
+</mapper>

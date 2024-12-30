@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.space.ojcms.cms.mapper.TagMapper">
+
+    <resultMap id="BaseResultMap" type="com.space.ojcms.model.entity.Tag">
+            <id property="tagId" column="tag_id" jdbcType="BIGINT"/>
+            <result property="parentId" column="parent_id" jdbcType="BIGINT"/>
+            <result property="ancestors" column="ancestors" jdbcType="VARCHAR"/>
+            <result property="tagName" column="tag_name" jdbcType="VARCHAR"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        tag_id,parent_id,ancestors,
+        tag_name,status,create_time,
+        create_by,update_time,update_by,
+        remark
+    </sql>
+
+    <resultMap id="BaseResultMap2" type="com.space.ojcms.model.vo.tag.TagListVo" extends="BaseResultMap">
+        <collection property="children" ofType="com.space.ojcms.model.vo.tag.TagListVo" column="tag_id" select="treeList">
+            <id column="tag_id" property="tagId"></id>
+            <result column="parent_id" property="parentId"></result>
+            <result column="ancestors" property="ancestors"></result>
+            <result column="tag_name" property="tagName"></result>
+            <result column="status" property="status"></result>
+            <result column="create_time" property="createTime"></result>
+            <result column="create_by" property="createBy"></result>
+            <result column="update_time" property="updateTime"></result>
+            <result column="update_by" property="updateBy"></result>
+            <result column="remark" property="remark"></result>
+        </collection>
+    </resultMap>
+
+    <select id="treeList" resultMap="BaseResultMap2">
+        SELECT <include refid="Base_Column_List" />
+        FROM tag
+        WHERE parent_id = #{parentId}
+    </select>
+</mapper>

@@ -1,0 +1,11 @@
+server:
+  port: 8051
+  servlet:
+    context-path: /api/log
+
+logging:
+  level:
+    com.space.ojcms.logservice.mapper: debug
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml

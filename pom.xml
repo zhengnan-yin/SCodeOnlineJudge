@@ -17,6 +17,7 @@
     <module>space-oj-user-service</module>
     <module>space-oj-judge-service</module>
     <module>space-oj-gateway-service</module>
+    <module>space-oj-log-service</module>
   </modules>
 
   <properties>
