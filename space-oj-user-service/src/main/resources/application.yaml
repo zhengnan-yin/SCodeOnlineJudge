@@ -1,0 +1,16 @@
+server:
+  port: 8011
+  servlet:
+    context-path: /api/user
+
+logging:
+  level:
+    com.space.ojcms.user.mapper: debug
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+# 自定义参数
+space:
+  # 验证码类型，math 数值运算 和 char 字符验证
+  captchaType: math
