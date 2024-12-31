@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.space.ojcms.question.mapper.QuestionMapper">
+
+    <resultMap id="BaseResultMap" type="com.space.ojcms.model.entity.Question">
+            <id property="questionId" column="question_id" jdbcType="BIGINT"/>
+            <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="content" column="content" jdbcType="VARCHAR"/>
+            <result property="tags" column="tags" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+            <result property="answer" column="answer" jdbcType="VARCHAR"/>
+            <result property="level" column="level" jdbcType="INTEGER"/>
+            <result property="submitNum" column="submit_num" jdbcType="INTEGER"/>
+            <result property="acceptedNum" column="accepted_num" jdbcType="INTEGER"/>
+            <result property="judgeCase" column="judge_case" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+            <result property="judgeConfig" column="judge_config" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+            <result property="thumbNum" column="thumb_num" jdbcType="INTEGER"/>
+            <result property="favourNum" column="favour_num" jdbcType="INTEGER"/>
+            <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="delFlag" column="del_flag" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        question_id,title,content,
+        tags,answer,`level`,submit_num,
+        accepted_num,judge_case,judge_config,
+        thumb_num,favour_num,create_by,
+        create_time,update_by,update_time,
+        remark,del_flag
+    </sql>
+
+    <select id="selectQuestionList" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"></include>
+        FROM question
+        <where>
+            del_flag = 1
+            <if test="dto.keyWord != null and dto.keyWord != ''">
+                AND title LIKE CONCAT('%',#{dto.keyWord},'%')
+            </if>
+            <if test="dto.tag != null and dto.tag != ''">
+                AND tags LIKE CONCAT('%',#{dto.tag},'%')
+            </if>
+            <if test="dto.level != null and dto.level != -1">
+                AND `level` = #{dto.level}
+            </if>
+        </where>
+    </select>
+</mapper>

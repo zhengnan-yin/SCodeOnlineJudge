@@ -1,2 +1,14 @@
 server:
   port: 8021
+  servlet:
+    context-path: /api/question
+
+logging:
+  level:
+    com.space.ojcms.question.mapper: debug
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+space:
+  codeSandBox: Remote
