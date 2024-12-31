@@ -13,6 +13,8 @@
     <file url="file://$PROJECT_DIR$/space-oj-log-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-model/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-model/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/space-oj-public-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/space-oj-public-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-question-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-question-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-user-service/src/main/java" charset="UTF-8" />

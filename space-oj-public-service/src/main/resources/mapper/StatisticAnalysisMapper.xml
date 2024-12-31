@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.space.ojcms.publicservice.mapper.StatisticAnalysisMapper">
+
+    <select id="tendencyAnalysis" resultType="com.space.ojcms.model.vo.analysis.TendencyAnalysisVo">
+        SELECT DATE_SUB(CURDATE(), INTERVAL seq DAY) AS `date`,
+        IFNULL(COUNT(a.article_id), 0) AS counts
+        FROM (
+            SELECT 0 AS seq UNION ALL
+            SELECT 1 UNION ALL
+            SELECT 2 UNION ALL
+            SELECT 3 UNION ALL
+            SELECT 4 UNION ALL
+            SELECT 5 UNION ALL
+            SELECT 6 UNION ALL
+            SELECT 7 UNION ALL
+            SELECT 8 UNION ALL
+            SELECT 9
+            ) AS days
+            LEFT JOIN (SELECT article_id, create_time from article WHERE status = 1 AND is_publish = 1 AND del_flag = 1) a
+        ON DATE (a.create_time) = DATE_SUB(CURDATE(), INTERVAL days.seq DAY)
+        GROUP BY date
+        ORDER BY date;
+    </select>
+
+    <resultMap id="BaseResultMap" type="com.space.ojcms.model.entity.Article">
+        <id property="articleId" column="article_id" jdbcType="BIGINT"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="content" column="content" jdbcType="VARCHAR"/>
+        <result property="picture" column="picture" jdbcType="VARCHAR"/>
+        <result property="viewsNum" column="views_num" jdbcType="BIGINT"/>
+        <result property="thumbNum" column="thumb_num" jdbcType="BIGINT"/>
+        <result property="status" column="status" jdbcType="TINYINT"/>
+        <result property="isPublish" column="is_publish" jdbcType="TINYINT"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="remark" column="remark" jdbcType="VARCHAR"/>
+        <result property="delFlag" column="del_flag" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <select id="weekHotDataAnalysis" resultMap="BaseResultMap">
+        SELECT article_id, title, views_num, create_time
+        FROM article
+        WHERE create_time > NOW() - INTERVAL 7 DAY AND status = 1 AND is_publish = 1 AND del_flag = 1
+        ORDER BY views_num DESC
+        LIMIT 0, 5
+    </select>
+
+    <select id="proportionAnalysis" resultType="com.space.ojcms.model.vo.analysis.ProportionAnalysisVo">
+        SELECT t.tag_id AS tagId, t.tag_name AS tagName, COUNT(a.article_id) AS counts
+        FROM tag t
+                 LEFT JOIN article_tag `at` ON t.tag_id = `at`.tag_id
+                 LEFT JOIN (SELECT article_id FROM article WHERE status = 1 AND is_publish = 1 AND del_flag = 1) a
+                           ON a.article_id = `at`.article_id
+        GROUP BY t.tag_id, t.tag_name
+    </select>
+</mapper>

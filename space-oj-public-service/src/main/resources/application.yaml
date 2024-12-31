@@ -1,0 +1,14 @@
+server:
+  port: 8061
+  servlet:
+    context-path: /api/common
+
+logging:
+  level:
+    com.space.ojcms.publicservice.mapper: debug
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+
+space:
+  profile: /app/oj-uploadPath

@@ -20,3 +20,6 @@
 + 日志服务
   + space-oj-log-service
   + 8051
++ 通用服务
+  + space-oj-public-service
+  + 8061
