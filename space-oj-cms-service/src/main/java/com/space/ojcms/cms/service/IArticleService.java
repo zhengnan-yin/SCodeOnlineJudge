@@ -32,4 +32,14 @@ public interface IArticleService extends IService<Article> {
     R audit(CommonAuditDto dto);
 
     List<ArticleDetailVo> adminArticle();
+
+
+    /* Feign */
+    Long selectPublishedArticleCounts();
+
+    Long selectTagTotalCounts();
+
+    Long selectTodayArticleCounts();
+
+    Long selectYesterdayArticleCounts();
 }

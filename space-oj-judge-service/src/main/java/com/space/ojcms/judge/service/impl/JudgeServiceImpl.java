@@ -4,6 +4,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import com.space.ojcms.common.exceptions.ServiceException;
+import com.space.ojcms.feignclientserivce.IQuestionServiceFeign;
 import com.space.ojcms.judge.codesandbox.CodeSandBoxFactory;
 import com.space.ojcms.judge.codesandbox.CodeSandBoxProxy;
 import com.space.ojcms.judge.codesandbox.ICodeSandBox;
@@ -33,10 +34,7 @@ import java.util.stream.Collectors;
 @Slf4j
 public class JudgeServiceImpl implements IJudgeService {
     @Resource
-    IQuestionSubmitService questionSubmitService;
-
-    @Resource
-    IQuestionService questionService;
+    IQuestionServiceFeign questionServiceFeign;
 
     @Value("${space.codeSandBox}")
     String sandBoxType;
@@ -47,11 +45,11 @@ public class JudgeServiceImpl implements IJudgeService {
     @Override
     public QuestionSubmit doJudge(long questionSubmitId) {
         /* 1.判断答题记录和题目是否存在 */
-        QuestionSubmit questionSubmit = questionSubmitService.getById(questionSubmitId);
+        QuestionSubmit questionSubmit = questionServiceFeign.getQuestionSubmitById(questionSubmitId);
         if (ObjectUtil.isNull(questionSubmit)) {
             throw new ServiceException("没有找到答题记录");
         }
-        Question question = questionService.getById(questionSubmit.getQuestionId());
+        Question question = questionServiceFeign.getQuestionById(questionSubmit.getQuestionId());
         if (ObjectUtil.isNull(question)) {
             throw new ServiceException("没有找到题目信息");
         }
@@ -63,7 +61,7 @@ public class JudgeServiceImpl implements IJudgeService {
         QuestionSubmit updateSubmit = new QuestionSubmit();
         updateSubmit.setSubmitId(questionSubmitId);
         updateSubmit.setStatus(1);
-        questionSubmitService.updateById(updateSubmit);
+        questionServiceFeign.updateQuestionSubmitById(updateSubmit);
         /* 4.调用代码沙箱，获取执行结果 */
         /* 利用工厂设计模式（简单工厂），根据参数获取不同的【沙箱对象】*/
         ICodeSandBox sandBox = CodeSandBoxFactory.newInstance(sandBoxType);
@@ -101,11 +99,11 @@ public class JudgeServiceImpl implements IJudgeService {
         updateSubmit.setSubmitId(questionSubmitId);
         updateSubmit.setStatus("success".equalsIgnoreCase(judgeInfo.getExecuteMessage()) ? 2 : 3);
         updateSubmit.setJudgeInfo(JSONUtil.toJsonStr(judgeInfo));
-        boolean flag = questionSubmitService.updateById(updateSubmit);
+        boolean flag = questionServiceFeign.updateQuestionSubmitById(updateSubmit);
         if (!flag) {
             log.warn("判题异常,更新失败");
             throw new ServiceException("判题异常");
         }
-        return questionSubmitService.getById(questionSubmitId);
+        return questionServiceFeign.getQuestionSubmitById(questionSubmitId);
     }
 }

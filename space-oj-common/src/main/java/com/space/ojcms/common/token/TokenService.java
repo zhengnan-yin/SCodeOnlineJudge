@@ -8,7 +8,10 @@ import com.space.ojcms.common.constants.CommonCacheConstants;
 import com.space.ojcms.common.exceptions.ServiceException;
 import com.space.ojcms.common.utils.RedisUtils;
 import com.space.ojcms.model.LoginUser;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -23,17 +26,16 @@ import java.util.concurrent.TimeUnit;
  * @Date 2024/12/9 11:19
  */
 @Service
+@ConfigurationProperties(prefix = "space.token")
+@Setter
 public class TokenService {
     @Resource
     RedisUtils redisUtils;
 
-    @Value("${space.token.timeout}")
     private int timeout;
 
-    @Value("${space.token.header}")
     private String header;
 
-    @Value("${space.token.secret}")
     private String secret;
 
     /* 分钟 */

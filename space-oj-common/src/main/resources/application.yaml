@@ -1,0 +1,8 @@
+space:
+  token:
+    # token 过期时间
+    timeout: 30
+    # 登录请求头
+    header: Authorization
+    # secret
+    secret: abcdefghijklmnopqrstuvwxyz

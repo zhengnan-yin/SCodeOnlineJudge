@@ -1,9 +1,10 @@
-package com.space.ojcms.common.task;
+package com.space.ojcms.question.task;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.space.ojcms.common.constants.CommonCacheConstants;
 import com.space.ojcms.common.utils.RedisUtils;
 import com.space.ojcms.model.entity.Question;
+import com.space.ojcms.question.service.IQuestionService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.ZSetOperations;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -27,7 +28,7 @@ public class ScheduledTask {
     RedisUtils redisUtils;
 
     @Resource
-    QuestionMapper questionMapper;
+    IQuestionService questionService;
 
     /* 支持 cron 表达式 */
     @Scheduled(fixedRate = 3600000L, initialDelay = 60000L)
@@ -37,7 +38,7 @@ public class ScheduledTask {
         for (ZSetOperations.TypedTuple typedTuple : typedTuples) {
             Long questionId = (Long)typedTuple.getValue();
             Double score = typedTuple.getScore();
-            questionMapper.update(
+            questionService.update(
                     Wrappers.lambdaUpdate(Question.class)
                             .set(Question::getFavourNum, score)
                             .eq(Question::getQuestionId, questionId)

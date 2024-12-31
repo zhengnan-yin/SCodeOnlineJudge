@@ -47,7 +47,7 @@ public class CaptchaConfig {
     public DefaultKaptcha getCaptchaBeanMath() {
         DefaultKaptcha defaultKaptcha = new DefaultKaptcha();
         Properties properties = new Properties();
-        properties.setProperty(KAPTCHA_TEXTPRODUCER_IMPL, "com.space.ojcms.config.CaptchaTextCreator");
+        properties.setProperty(KAPTCHA_TEXTPRODUCER_IMPL, "com.space.ojcms.user.config.CaptchaTextCreator");
         // 是否有边框 默认为true 我们可以自己设置yes，no
         properties.setProperty(KAPTCHA_BORDER, "no");
         // 验证码文本字符颜色 默认为Color.BLACK

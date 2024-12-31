@@ -9,6 +9,3 @@ logging:
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
-
-space:
-  codeSandBox: Remote

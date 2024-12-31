@@ -1,4 +1,4 @@
-package com.space.ojcms.common.aspect;
+package com.space.ojcms.logservice.aspect;
 
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
@@ -7,6 +7,7 @@ import com.space.ojcms.common.annotations.Log;
 import com.space.ojcms.common.manage.AsyncManager;
 import com.space.ojcms.common.utils.IpUtils;
 import com.space.ojcms.common.utils.ServletUtils;
+import com.space.ojcms.logservice.service.ISysOperLogService;
 import com.space.ojcms.model.entity.SysOperLog;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterReturning;

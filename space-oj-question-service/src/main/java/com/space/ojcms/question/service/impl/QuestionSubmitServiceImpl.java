@@ -5,6 +5,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.space.ojcms.common.manage.AsyncManager;
 import com.space.ojcms.common.utils.ServletUtils;
+import com.space.ojcms.feignclientserivce.IJudgeServiceFeign;
 import com.space.ojcms.model.R;
 import com.space.ojcms.model.dto.submit.QuestionSubmitAddDto;
 import com.space.ojcms.model.entity.Question;
@@ -32,7 +33,7 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
 
     @Resource
     @Lazy
-    IJudgeService judgeService;
+    IJudgeServiceFeign judgeServiceFeign;
 
     @Resource
     AsyncManager asyncManager;
@@ -56,7 +57,7 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
         /* TODO 题目答题次数 + 1 */
         /* 异步判题 */
         asyncManager.executeDelay(() -> {
-            judgeService.doJudge(questionSubmit.getSubmitId());
+            judgeServiceFeign.doJudge(questionSubmit.getSubmitId());
         });
         return flag ? R.ok() : R.fail();
     }

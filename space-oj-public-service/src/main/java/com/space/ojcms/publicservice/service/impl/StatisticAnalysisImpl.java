@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.space.ojcms.common.enums.AuditStatusEnums;
 import com.space.ojcms.common.enums.DelFlagEnums;
 import com.space.ojcms.common.enums.IsPublishEnums;
+import com.space.ojcms.feignclientserivce.ICmsServiceClient;
 import com.space.ojcms.model.R;
 import com.space.ojcms.model.entity.Article;
 import com.space.ojcms.model.vo.analysis.ProportionAnalysisVo;
@@ -26,38 +27,20 @@ import java.util.List;
 @Service
 public class StatisticAnalysisImpl implements IStatisticAnalysis {
     @Resource
-    ArticleMapper articleMapper;
-    @Resource
-    ITagService tagService;
+    ICmsServiceClient cmsServiceClient;
+
     @Resource
     StatisticAnalysisMapper statisticAnalysisMapper;
     @Override
     public R simpleAnalysis() {
         /* 查询已发布且通过审核的文章数量 */
-        Long totalArticle = articleMapper.selectCount(
-                Wrappers.lambdaQuery(Article.class)
-                        .eq(Article::getIsPublish, IsPublishEnums.PUBLISHED.getCode())
-                        .eq(Article::getStatus, AuditStatusEnums.SUCCESS.getCode())
-                        .eq(Article::getDelFlag, DelFlagEnums.NORMAL.getCode())
-        );
+        Long totalArticle = cmsServiceClient.selectPublishedArticleCounts();
         /* 查询标签总数 */
-        Long totalTag = tagService.count();
+        Long totalTag = cmsServiceClient.selectTagTotalCounts();
         /* 查询当天文章数量 */
-        Long dayUpArticle = articleMapper.selectCount(
-                Wrappers.lambdaQuery(Article.class)
-                        .eq(Article::getIsPublish, IsPublishEnums.PUBLISHED.getCode())
-                        .eq(Article::getStatus, AuditStatusEnums.SUCCESS.getCode())
-                        .eq(Article::getDelFlag, DelFlagEnums.NORMAL.getCode())
-                        .between(Article::getCreateTime, LocalDate.now(), LocalDate.now().plusDays(1))
-        );
+        Long dayUpArticle = cmsServiceClient.selectTodayArticleCounts();
         /* 查询昨日文章数量 */
-        Long yesterdayArticle = articleMapper.selectCount(
-                Wrappers.lambdaQuery(Article.class)
-                        .eq(Article::getIsPublish, IsPublishEnums.PUBLISHED.getCode())
-                        .eq(Article::getStatus, AuditStatusEnums.SUCCESS.getCode())
-                        .eq(Article::getDelFlag, DelFlagEnums.NORMAL.getCode())
-                        .between(Article::getCreateTime, LocalDate.now().plusDays(-1), LocalDate.now())
-        );
+        Long yesterdayArticle = cmsServiceClient.selectYesterdayArticleCounts();
         /* 计算日增长 */
         BigDecimal tempNum1 = new BigDecimal((dayUpArticle - yesterdayArticle) * 1.0 + "");
         BigDecimal tempNum2 = new BigDecimal(yesterdayArticle + "");

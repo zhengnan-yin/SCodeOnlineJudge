@@ -5,6 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.space.ojcms.cms.service.ITagService;
 import com.space.ojcms.common.constants.ArticleConstants;
 import com.space.ojcms.common.constants.AuditConstants;
 import com.space.ojcms.common.enums.*;
@@ -34,6 +35,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,6 +59,9 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
     AutoAuditService autoAuditService;
     @Resource
     AsyncManager asyncManager;
+
+    @Resource
+    ITagService tagService;
 
     @Override
     @Transactional
@@ -218,4 +223,41 @@ public class ArticleServiceImpl extends ServiceImpl<ArticleMapper, Article> impl
         return articleMapper.selectAdminArticle();
     }
 
+
+    @Override
+    public Long selectPublishedArticleCounts() {
+        return articleMapper.selectCount(
+                Wrappers.lambdaQuery(Article.class)
+                        .eq(Article::getIsPublish, IsPublishEnums.PUBLISHED.getCode())
+                        .eq(Article::getStatus, AuditStatusEnums.SUCCESS.getCode())
+                        .eq(Article::getDelFlag, DelFlagEnums.NORMAL.getCode())
+        );
+    }
+
+    @Override
+    public Long selectTagTotalCounts() {
+        return tagService.count();
+    }
+
+    @Override
+    public Long selectTodayArticleCounts() {
+        return articleMapper.selectCount(
+                Wrappers.lambdaQuery(Article.class)
+                        .eq(Article::getIsPublish, IsPublishEnums.PUBLISHED.getCode())
+                        .eq(Article::getStatus, AuditStatusEnums.SUCCESS.getCode())
+                        .eq(Article::getDelFlag, DelFlagEnums.NORMAL.getCode())
+                        .between(Article::getCreateTime, LocalDate.now(), LocalDate.now().plusDays(1))
+        );
+    }
+
+    @Override
+    public Long selectYesterdayArticleCounts() {
+        return articleMapper.selectCount(
+                Wrappers.lambdaQuery(Article.class)
+                        .eq(Article::getIsPublish, IsPublishEnums.PUBLISHED.getCode())
+                        .eq(Article::getStatus, AuditStatusEnums.SUCCESS.getCode())
+                        .eq(Article::getDelFlag, DelFlagEnums.NORMAL.getCode())
+                        .between(Article::getCreateTime, LocalDate.now().plusDays(-1), LocalDate.now())
+        );
+    }
 }

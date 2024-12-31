@@ -15,6 +15,11 @@
     <url>http://maven.apache.org</url>
 
     <dependencies>
+        <!-- nacos配置依赖 -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
         <!-- easyexcel -->
         <dependency>
             <groupId>com.alibaba</groupId>

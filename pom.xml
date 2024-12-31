@@ -19,6 +19,7 @@
     <module>space-oj-gateway-service</module>
     <module>space-oj-log-service</module>
     <module>space-oj-public-service</module>
+    <module>space-oj-feign-client-service</module>
   </modules>
 
   <properties>

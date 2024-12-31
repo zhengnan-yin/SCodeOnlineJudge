@@ -5,6 +5,8 @@
     <file url="file://$PROJECT_DIR$/space-oj-cms-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-common/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/space-oj-feign-client-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/space-oj-feign-client-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-gateway-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-gateway-service/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/space-oj-judge-service/src/main/java" charset="UTF-8" />
