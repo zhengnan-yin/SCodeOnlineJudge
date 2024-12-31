@@ -1,7 +1,35 @@
 spring:
+  main:
+    web-application-type: reactive
   application:
     name: space-oj-gateway-service # 服务名称
   cloud:
     nacos:
       discovery:
         server-addr: 127.0.0.1:8848
+    gateway:
+      routes:
+        - id: space-oj-cms-service
+          uri: lb://space-oj-cms-service
+          predicates:
+            - Path=/api/cms/**
+        - id: space-oj-judge-service
+          uri: lb://space-oj-judge-service
+          predicates:
+            - Path=/api/judge/**
+        - id: space-oj-log-service
+          uri: lb://space-oj-log-service
+          predicates:
+            - Path=/api/log/**
+        - id: space-oj-public-service
+          uri: lb://space-oj-public-service
+          predicates:
+            - Path=/api/public/**
+        - id: space-oj-question-service
+          uri: lb://space-oj-question-service
+          predicates:
+            - Path=/api/question/**
+        - id: space-oj-user-service
+          uri: lb://space-oj-user-service
+          predicates:
+            - Path=/api/user/**
