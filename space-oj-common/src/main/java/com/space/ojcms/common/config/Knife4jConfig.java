@@ -16,8 +16,8 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
  * @Description:
  * @Date 2024/6/11 9:55
  */
-@Configuration
-@EnableSwagger2
+//@Configuration
+//@EnableSwagger2
 public class Knife4jConfig {
     @Bean
     public Docket swaggerDocket() {
@@ -31,7 +31,7 @@ public class Knife4jConfig {
                         .build())
                 .groupName("演示实例接口")
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("com.space.ojcms.main.controller"))
+                .apis(RequestHandlerSelectors.basePackage("com.space.ojcms.**.controller"))
                 .paths(PathSelectors.any())
                 .build();
     }

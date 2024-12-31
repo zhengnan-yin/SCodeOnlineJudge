@@ -14,3 +14,6 @@ mybatis:
 space:
   # 验证码类型，math 数值运算 和 char 字符验证
   captchaType: math
+
+knife4j:
+  enable: true

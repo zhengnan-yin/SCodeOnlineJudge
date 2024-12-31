@@ -12,3 +12,6 @@ mybatis:
 
 space:
   profile: /app/oj-uploadPath
+
+knife4j:
+  enable: true

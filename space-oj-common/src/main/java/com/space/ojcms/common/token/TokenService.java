@@ -26,17 +26,15 @@ import java.util.concurrent.TimeUnit;
  * @Date 2024/12/9 11:19
  */
 @Service
-@ConfigurationProperties(prefix = "space.token")
-@Setter
 public class TokenService {
     @Resource
     RedisUtils redisUtils;
 
-    private int timeout;
+    private int timeout = 30;
 
-    private String header;
+    private String header = "Authorization";
 
-    private String secret;
+    private String secret = "abcdefghijklmnopqrstuvwxyz";
 
     /* 分钟 */
     private static final int MINUTE_UNIT = 1000 * 60;
