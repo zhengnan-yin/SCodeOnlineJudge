@@ -23,6 +23,8 @@ public class UserResourceConfig implements WebMvcConfigurer {
 
         List<String> urls = new ArrayList<>();
         urls.add("/op/**");
+        urls.add("/getInfo");
+        urls.add("/logout");
         List<String> excludeUrls = new ArrayList<>();
         excludeUrls.add("/op/register");
         excludeUrls.add("/op/detail/*");

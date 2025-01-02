@@ -22,7 +22,7 @@ public class LogResourceConfig implements WebMvcConfigurer {
                 .addPathPatterns("/*").order(0);
 
         List<String> urls = new ArrayList<>();
-        urls.add("/log/**");
+        urls.add("/**");
         registry.addInterceptor(new LoginInterceptors())
                 .addPathPatterns(urls)
                 .order(1);

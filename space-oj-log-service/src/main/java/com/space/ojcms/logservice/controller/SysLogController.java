@@ -21,7 +21,7 @@ import java.util.List;
  * @Date 2024/11/25 16:27
  */
 @RestController
-@RequestMapping("/log")
+@RequestMapping("/")
 public class SysLogController extends BaseController {
     @Resource
     ISysOperLogService logService;
