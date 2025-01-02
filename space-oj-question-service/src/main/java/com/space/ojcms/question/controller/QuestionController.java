@@ -18,7 +18,7 @@ import java.util.List;
  * @Date 2024/11/16 9:45
  */
 @RestController
-@RequestMapping("/")
+@RequestMapping("/lib")
 public class QuestionController extends BaseController {
     @Resource
     IQuestionService questionService;

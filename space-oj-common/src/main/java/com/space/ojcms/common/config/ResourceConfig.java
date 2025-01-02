@@ -34,42 +34,42 @@ public class ResourceConfig implements WebMvcConfigurer {
                 .addResourceLocations("file:" + SpaceConfig.getProfile() + File.separator);
     }
 
-    /**
-     * 注册拦截器
-     *
-     * @param registry
-     */
-    @Override
-    public void addInterceptors(InterceptorRegistry registry) {
-        List<String> urls = new ArrayList<>();
-        urls.add("/tag/**");
-        urls.add("/user/**");
-        urls.add("/article/**");
-        urls.add("/submit/**");
-        urls.add("/question/**");
-        urls.add("/log/**");
-        urls.add("/getInfo");
-        urls.add("/logout");
-        List<String> excludeUrls = new ArrayList<>();
-        excludeUrls.add("/tag/detail/*");
-        excludeUrls.add("/tag/treeList");
-        excludeUrls.add("/tag/list");
-
-        excludeUrls.add("/user/detail/*");
-        excludeUrls.add("/user/list");
-        excludeUrls.add("/user/register");
-
-        excludeUrls.add("/article/detail/*");
-        excludeUrls.add("/article/list");
-
-        excludeUrls.add("/question/detail/*");
-        excludeUrls.add("/question/list");
-        excludeUrls.add("/question/starTop");
-        registry.addInterceptor(new LoginInterceptors())
-                .addPathPatterns(urls)
-                .excludePathPatterns(excludeUrls)
-                .order(0);
-    }
+//    /**
+//     * 注册拦截器
+//     *
+//     * @param registry
+//     */
+//    @Override
+//    public void addInterceptors(InterceptorRegistry registry) {
+//        List<String> urls = new ArrayList<>();
+//        urls.add("/tag/**");
+//        urls.add("/user/**");
+//        urls.add("/article/**");
+//        urls.add("/submit/**");
+//        urls.add("/question/**");
+//        urls.add("/log/**");
+//        urls.add("/getInfo");
+//        urls.add("/logout");
+//        List<String> excludeUrls = new ArrayList<>();
+//        excludeUrls.add("/tag/detail/*");
+//        excludeUrls.add("/tag/treeList");
+//        excludeUrls.add("/tag/list");
+//
+//        excludeUrls.add("/user/detail/*");
+//        excludeUrls.add("/user/list");
+//        excludeUrls.add("/user/register");
+//
+//        excludeUrls.add("/article/detail/*");
+//        excludeUrls.add("/article/list");
+//
+//        excludeUrls.add("/question/detail/*");
+//        excludeUrls.add("/question/list");
+//        excludeUrls.add("/question/starTop");
+//        registry.addInterceptor(new LoginInterceptors())
+//                .addPathPatterns(urls)
+//                .excludePathPatterns(excludeUrls)
+//                .order(0);
+//    }
 
     @Bean
     public FilterRegistrationBean<EncodingFilter> encodingFilter() {
