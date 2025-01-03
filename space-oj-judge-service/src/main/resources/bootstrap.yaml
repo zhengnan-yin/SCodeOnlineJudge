@@ -14,3 +14,6 @@ spring:
           - data-id: redis.yaml
             group: DEFAULT_GROUP
             refresh: true
+          - data-id: rabbit.yaml
+            group: DEFAULT_GROUP
+            refresh: true

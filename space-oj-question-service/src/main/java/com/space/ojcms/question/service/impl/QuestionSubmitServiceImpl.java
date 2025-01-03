@@ -10,9 +10,11 @@ import com.space.ojcms.model.R;
 import com.space.ojcms.model.dto.submit.QuestionSubmitAddDto;
 import com.space.ojcms.model.entity.Question;
 import com.space.ojcms.model.entity.QuestionSubmit;
+import com.space.ojcms.question.constants.MqConstants;
 import com.space.ojcms.question.mapper.QuestionSubmitMapper;
 import com.space.ojcms.question.service.IQuestionService;
 import com.space.ojcms.question.service.IQuestionSubmitService;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.BeanUtils;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
@@ -38,6 +40,9 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
     @Resource
     AsyncManager asyncManager;
 
+    @Resource
+    RabbitTemplate rabbitTemplate;
+
     @Override
     public R addSubmit(QuestionSubmitAddDto dto) {
         if (StrUtil.isBlank(dto.getCode())) {
@@ -56,9 +61,11 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
         boolean flag = save(questionSubmit);
         /* TODO 题目答题次数 + 1 */
         /* 异步判题 */
-        asyncManager.executeDelay(() -> {
+        /*asyncManager.executeDelay(() -> {
             judgeServiceFeign.doJudge(questionSubmit.getSubmitId());
-        });
+        });*/
+        /* 消息队列代替以前的异步 */
+        rabbitTemplate.convertAndSend(MqConstants.EXCHANGE_JUDGE,MqConstants.ROUTING_KEY_JUDGE,questionSubmit.getSubmitId());
         return flag ? R.ok() : R.fail();
     }
 }
