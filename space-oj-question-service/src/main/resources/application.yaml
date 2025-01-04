@@ -12,3 +12,9 @@ mybatis:
 
 knife4j:
   enable: true
+
+# rabbitmq 配置
+spring:
+  rabbitmq:
+    publisher-confirm-type: correlated # 交换机的确认
+    publisher-returns: true # 队列的确认
